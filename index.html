@@ -20,7 +20,16 @@
   .controls{display:flex;flex-wrap:wrap;gap:12px;padding:0 16px 16px;align-items:center;}
   .btn-pan{display:inline-block;background:#FFD400;color:#3A2E00;font-weight:700;font-size:18px;padding:12px 26px;border-radius:10px;text-decoration:none;box-shadow:0 2px 6px rgba(180,140,0,.30);}
   .btn-pan:hover{background:#FFC107;color:#231B00;}
-  @media (max-width:600px){.now .title{font-size:15px;}header.top h1{font-size:17px;}.btn-pan{font-size:16px;padding:10px 18px;}}
+  .course-panel{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+  .course-head{padding:14px 16px 0;}
+  .course-head .title{font-size:17px;font-weight:600;word-break:break-all;}
+  .course-body{padding:14px 16px 16px;}
+  .course-box{position:relative;width:100%;aspect-ratio:16/9;background:#111;border-radius:12px;overflow:hidden;}
+  .course-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .course-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(135deg,#2f6b4f,#3d8a66);color:#fff;cursor:pointer;text-align:center;padding:16px;}
+  .course-cover .play{font-size:22px;font-weight:700;}
+  .course-cover .open{color:#fff;text-decoration:underline;font-size:14px;}
+  @media (max-width:600px){.now .title{font-size:15px;}header.top h1{font-size:17px;}.btn-pan{font-size:16px;padding:10px 18px;}.course-head .title{font-size:15px;}.course-cover .play{font-size:18px;}}
 </style>
 </head>
 <body>
@@ -37,6 +46,45 @@
       <a class="btn-pan" href="https://pan.baidu.com/s/1Dembm5wB3c8erEqH6DoGnA" target="_blank" rel="noopener">点击下载视频</a>
     </div>
   </section>
+
+  <section class="course-panel">
+    <div class="course-head"><div class="title">配套课件（在线浏览）</div></div>
+    <div class="course-body">
+      <div class="course-box" id="courseBox">
+        <iframe id="courseFrame" data-src="https://s.caixuan.cc/Lk7LK7B5" frameborder="no" scrolling="no" allowfullscreen="true" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+        <div class="course-cover" id="courseCover">
+          <div class="play">点击查看课件</div>
+          <a class="open" href="https://s.caixuan.cc/Lk7LK7B5" target="_blank" rel="noopener">新窗口打开课件</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="course-panel">
+    <div class="course-head"><div class="title">配套教学设计（在线浏览）</div></div>
+    <div class="course-body">
+      <div class="course-box" id="designBox">
+        <iframe id="designFrame" data-src="https://s.caixuan.cc/L2Lk1oOd" frameborder="no" scrolling="no" allowfullscreen="true" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts"></iframe>
+        <div class="course-cover" id="designCover">
+          <div class="play">点击查看教学设计</div>
+          <a class="open" href="https://s.caixuan.cc/L2Lk1oOd" target="_blank" rel="noopener">新窗口打开教学设计</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
+<script>
+(function(){
+  var covers=document.querySelectorAll('.course-cover');
+  covers.forEach(function(cover){
+    var box=cover.parentElement;
+    var frame=box.querySelector('iframe');
+    cover.addEventListener('click',function(){
+      if(frame && !frame.src){ frame.src=frame.getAttribute('data-src'); }
+      cover.style.display='none';
+    });
+  });
+})();
+</script>
 </body>
 </html>
